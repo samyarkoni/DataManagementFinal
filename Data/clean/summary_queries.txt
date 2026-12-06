@@ -1,0 +1,5 @@
+-- ZIPs and averages by metro
+       metro  n_zips  avg_hhi  avg_median_income  avg_comm_res_ratio
+     Chicago      55   0.1721         70130.9273              0.4781
+         NYC     177   0.1913         74245.1734              0.4595
+Philadelphia      47   0.2140         51654.1111              0.8114
