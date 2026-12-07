@@ -1,0 +1,37 @@
+target,features,n,setting,model,RMSE,MAE,R2
+resilience,all,258,"Pooled, leave-one-metro-out",Baseline (mean),0.12047651488998205,0.10039387365610128,-0.12339441767966552
+resilience,all,258,"Pooled, leave-one-metro-out",Random Forest,0.09847736649740528,0.07856449419914001,0.24941423815789077
+resilience,all,258,"Pooled, leave-one-metro-out",Gradient Boosting,0.098033989593306,0.07692561813837646,0.25615778205536166
+resilience,all,258,"Within-metro (demeaned), 5-fold x3",Baseline (mean),0.1112687058575017,0.09572064386735579,-0.005668058242298398
+resilience,all,258,"Within-metro (demeaned), 5-fold x3",Random Forest,0.07371597930556933,0.055795070215198396,0.5583930436537684
+resilience,all,258,"Within-metro (demeaned), 5-fold x3",Gradient Boosting,0.07560127764197273,0.057523895236473215,0.5354363266475518
+resilience,fundamentals,263,"Pooled, leave-one-metro-out",Baseline (mean),0.12040028442992612,0.10044474392528376,-0.09761158412787152
+resilience,fundamentals,263,"Pooled, leave-one-metro-out",Random Forest,0.096022902882445,0.07558460456187079,0.30185871949055854
+resilience,fundamentals,263,"Pooled, leave-one-metro-out",Gradient Boosting,0.10047884567330187,0.07770312472028529,0.23556083330498656
+resilience,fundamentals,263,"Within-metro (demeaned), 5-fold x3",Baseline (mean),0.11339199394004766,0.09720771007060817,-0.010804117649931092
+resilience,fundamentals,263,"Within-metro (demeaned), 5-fold x3",Random Forest,0.08997890431789772,0.06876191467758146,0.36337418021556694
+resilience,fundamentals,263,"Within-metro (demeaned), 5-fold x3",Gradient Boosting,0.09371584827143702,0.07119305710225075,0.3094718043642178
+resilience,zoning_jobs,264,"Pooled, leave-one-metro-out",Baseline (mean),0.12016607091334956,0.1001112568164645,-0.09744707678542319
+resilience,zoning_jobs,264,"Pooled, leave-one-metro-out",Random Forest,0.10322336374771379,0.08171682797552353,0.19020353185454109
+resilience,zoning_jobs,264,"Pooled, leave-one-metro-out",Gradient Boosting,0.1050424067845228,0.07924280938852536,0.16141094170913217
+resilience,zoning_jobs,264,"Within-metro (demeaned), 5-fold x3",Baseline (mean),0.11327881337361749,0.09719331852373918,-0.012356761364105498
+resilience,zoning_jobs,264,"Within-metro (demeaned), 5-fold x3",Random Forest,0.09401886752801077,0.07320009406899414,0.30245618181762246
+resilience,zoning_jobs,264,"Within-metro (demeaned), 5-fold x3",Gradient Boosting,0.0969528735715216,0.07474777934807991,0.2583284518004791
+real_chg_2022_23,all,258,"Pooled, leave-one-metro-out",Baseline (mean),0.06614444338237233,0.05289431214224981,-0.038175857181694584
+real_chg_2022_23,all,258,"Pooled, leave-one-metro-out",Random Forest,0.06630601455632794,0.048100860022872984,-0.04325396055648123
+real_chg_2022_23,all,258,"Pooled, leave-one-metro-out",Gradient Boosting,0.06854179411989414,0.04889840564865694,-0.11479530021981854
+real_chg_2022_23,all,258,"Within-metro (demeaned), 5-fold x3",Baseline (mean),0.06454939655906368,0.05255734931222087,-0.004766216433782944
+real_chg_2022_23,all,258,"Within-metro (demeaned), 5-fold x3",Random Forest,0.0418673126593771,0.030074173048058386,0.5771181034319408
+real_chg_2022_23,all,258,"Within-metro (demeaned), 5-fold x3",Gradient Boosting,0.04257176385403971,0.03059412061303222,0.5625414247057376
+real_chg_2022_23,fundamentals,259,"Pooled, leave-one-metro-out",Baseline (mean),0.06614996215041365,0.052916112824501614,-0.035644984293271564
+real_chg_2022_23,fundamentals,259,"Pooled, leave-one-metro-out",Random Forest,0.06732818741705235,0.04875299691967473,-0.0728661709842342
+real_chg_2022_23,fundamentals,259,"Pooled, leave-one-metro-out",Gradient Boosting,0.06903289818745122,0.04828279928094389,-0.12788265869339055
+real_chg_2022_23,fundamentals,259,"Within-metro (demeaned), 5-fold x3",Baseline (mean),0.06470477692299074,0.05264786714740751,-0.005962407085948085
+real_chg_2022_23,fundamentals,259,"Within-metro (demeaned), 5-fold x3",Random Forest,0.05384963496372613,0.039567791833542386,0.3030301705792363
+real_chg_2022_23,fundamentals,259,"Within-metro (demeaned), 5-fold x3",Gradient Boosting,0.054229036573785416,0.04059833202619236,0.29313959578704857
+real_chg_2022_23,zoning_jobs,260,"Pooled, leave-one-metro-out",Baseline (mean),0.06601803765231785,0.05272582903018861,-0.035241780278728374
+real_chg_2022_23,zoning_jobs,260,"Pooled, leave-one-metro-out",Random Forest,0.0679180287045558,0.050706247586880485,-0.09568751548579169
+real_chg_2022_23,zoning_jobs,260,"Pooled, leave-one-metro-out",Gradient Boosting,0.06858310519955593,0.04987293598625899,-0.1172512723913881
+real_chg_2022_23,zoning_jobs,260,"Within-metro (demeaned), 5-fold x3",Baseline (mean),0.06458370925891789,0.05249116654410848,-0.005615518920926228
+real_chg_2022_23,zoning_jobs,260,"Within-metro (demeaned), 5-fold x3",Random Forest,0.05391820273571754,0.041051537999502175,0.2990443601453506
+real_chg_2022_23,zoning_jobs,260,"Within-metro (demeaned), 5-fold x3",Gradient Boosting,0.0553951495863706,0.04242284166235008,0.2600768151597181
