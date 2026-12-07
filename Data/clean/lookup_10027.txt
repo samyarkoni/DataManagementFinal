@@ -1,0 +1,10 @@
+ZIPs most similar to 10027 on pre-2020 features (first row is 10027 itself):
+  zip metro  distance  resilience  real_chg_2022_23
+10027   NYC     0.000    0.565926         -0.165603
+10467   NYC     2.199    0.654716         -0.066741
+10029   NYC     2.518    0.687553         -0.119730
+11230   NYC     3.616    0.630306         -0.202752
+10457   NYC     3.851    0.705966         -0.092110
+11355   NYC     3.852    0.699399         -0.128947
+
+10027 resilience: 0.566 | look-alikes' mean: 0.676

@@ -8,6 +8,7 @@ Run (after build_db.py has written Data/clean/modeling_table.csv):
     python3 "Sam/Clustering/cluster.py" --within-metro     # standardize inside each metro
     python3 "Sam/Clustering/cluster.py" --lookup 10027     # 5 most similar ZIPs to 10027
     python3 "Sam/Clustering/cluster.py" --lookup 10027 -n 10
+    python3 "Sam/Clustering/cluster.py" --no-price-history   # without pre_vol / pre_growth
 
 Clustering uses predictors only (outcomes are never features) and profiles
 each cluster's resilience afterwards. Skewed counts/ratios are log1p'd before
@@ -43,14 +44,16 @@ FEATURES = ["hhi", "job_cv", "total_jobs", "median_income", "renter_share",
             "pre_vol", "pre_growth"]
 LOG1P = ["total_jobs", "median_income", "pop_density", "comm_res_ratio"]
 OUTCOMES = ["resilience", "real_chg_2022_23"]
+PRICE_HISTORY = ["pre_vol", "pre_growth"]   # dropped with --no-price-history
 K_RANGE = range(2, 9)
 SEED = 42
 
 
-def load(within_metro):
+def load(within_metro, no_price=False):
     df = read_zip_csv(CLEAN / "modeling_table.csv")
-    feats = [c for c in FEATURES if c in df.columns]
-    missing = [c for c in FEATURES if c not in df.columns]
+    use = [c for c in FEATURES if not (no_price and c in PRICE_HISTORY)]
+    feats = [c for c in use if c in df.columns]
+    missing = [c for c in use if c not in df.columns]
     if missing:
         print("Not in modeling_table.csv, skipped: " + ", ".join(missing))
     df = df.dropna(subset=feats).reset_index(drop=True)
@@ -86,9 +89,9 @@ def choose_k(X):
     return scores, best
 
 
-def run_clustering(within_metro):
-    sfx = "_wm" if within_metro else ""
-    df, X, feats = load(within_metro)
+def run_clustering(within_metro, no_price=False):
+    sfx = ("_wm" if within_metro else "") + ("_noprice" if no_price else "")
+    df, X, feats = load(within_metro, no_price)
     print(f"{len(df)} ZIPs x {len(feats)} features "
           f"({'z-scored within metro' if within_metro else 'z-scored pooled'})")
 
@@ -158,8 +161,8 @@ def run_clustering(within_metro):
           f"silhouette_scores{sfx}.csv, similar_zips{sfx}.csv in Data/clean/")
 
 
-def lookup(zipcode, n, within_metro):
-    df, X, feats = load(within_metro)
+def lookup(zipcode, n, within_metro, no_price=False):
+    df, X, feats = load(within_metro, no_price)
     z = str(zipcode).zfill(5)
     if z not in set(df["zip"]):
         raise SystemExit(f"{z} is not in modeling_table.csv (or is missing a feature)")
@@ -181,8 +184,10 @@ if __name__ == "__main__":
     ap.add_argument("-n", type=int, default=5, help="number of neighbours for --lookup")
     ap.add_argument("--within-metro", action="store_true",
                     help="z-score features within each metro instead of pooled")
+    ap.add_argument("--no-price-history", action="store_true",
+                    help="cluster on jobs, zoning and demographics only (drop pre_vol, pre_growth)")
     a = ap.parse_args()
     if a.lookup:
-        lookup(a.lookup, a.n, a.within_metro)
+        lookup(a.lookup, a.n, a.within_metro, a.no_price_history)
     else:
-        run_clustering(a.within_metro)
+        run_clustering(a.within_metro, a.no_price_history)

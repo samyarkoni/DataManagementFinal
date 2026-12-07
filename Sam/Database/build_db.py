@@ -95,6 +95,7 @@ def main():
     targets = load_targets(required=True)
     target_set = set(targets["zip"])
 
+    DB.unlink(missing_ok=True)          # rebuild from scratch so reruns never hit stale FKs
     con = sqlite3.connect(DB)
     con.execute("PRAGMA foreign_keys = ON")
     con.execute("DROP VIEW IF EXISTS modeling_table")
@@ -187,6 +188,12 @@ def main():
                 "       ROUND(MIN(hhi), 4) AS hhi_min, ROUND(MAX(hhi), 4) AS hhi_max,\n"
                 "       ROUND(AVG(resilience), 4) AS avg_resilience" + extra + "\n"
                 "FROM q\nGROUP BY hhi_quartile\nORDER BY hhi_quartile;")
+    if "resilience" in cols:
+        queries["Top 5 most resilient ZIPs per metro (window function)"] = (
+            "WITH r AS (SELECT metro, zip, resilience,\n"
+            "  RANK() OVER (PARTITION BY metro ORDER BY resilience DESC) AS rk\n"
+            "  FROM modeling_table WHERE resilience IS NOT NULL)\n"
+            "SELECT * FROM r WHERE rk <= 5 ORDER BY metro, rk;")
     out, sql_text = [], []
     for title, sql in queries.items():
         res = pd.read_sql(sql, con)

@@ -1,3 +1,3 @@
-cluster,n,mean_hhi,mean_job_cv,mean_total_jobs,mean_median_income,mean_renter_share,mean_pop_density,mean_comm_res_ratio,mean_mixed_use_share,mean_ind_share
-0,232,0.1945,0.0796,12781.581,60922.7026,0.5701,29574.1456,0.1632,0.0395,0.0781
-1,35,0.1286,0.0627,73811.3086,117108.1714,0.6734,61964.3476,2.9054,0.198,0.0102
+cluster,n,mean_hhi,mean_job_cv,mean_total_jobs,mean_median_income,mean_renter_share,mean_pop_density,mean_comm_res_ratio,mean_mixed_use_share,mean_ind_share,mean_pre_vol,mean_pre_growth,mean_resilience,mean_real_chg_2022_23,median_resilience,median_real_chg_2022_23
+0,208,0.1942,0.08,11672.9125,59126.0769,0.5633,28535.4853,0.1477,0.0372,0.0766,0.0055,0.1514,0.8153,-0.0817,0.8546,-0.0614
+1,50,0.1484,0.0631,59976.184,108375.42,0.669,57448.7646,2.1133,0.1585,0.0358,0.0073,-0.0799,0.7189,-0.1311,0.7008,-0.1165

@@ -1,10 +1,11 @@
 Target ZIPs: 279
 
-[outcomes] no file found (outcome.csv / outcomes.csv) -> skipped
+[outcomes] Michael/outcome.csv: 271 rows, 271/279 target ZIPs present, 8 missing
+    missing: 10474, 10475, 11359, 11371, 11430, 11697, 19108, 19112
 [zoning] Data/clean/zoning_features.csv: 279 rows, 279/279 target ZIPs present, 0 missing
 [labor] Data/clean/labor_features.csv: 4,986 rows, 279/279 target ZIPs present, 0 missing
 [demographics] Data/clean/demographics.csv: 33,120 rows, 277/279 target ZIPs present, 2 missing
     missing: 11249, 19108
 
-Target ZIPs present in every loaded table: 277
+Target ZIPs present in every loaded table: 270
 Target ZIPs in no table at all: 0

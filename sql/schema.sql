@@ -4,6 +4,26 @@ CREATE TABLE "zip_dim" (
   PRIMARY KEY ("zip")
 );
 
+CREATE TABLE "outcomes" (
+  "zip" TEXT NOT NULL REFERENCES zip_dim(zip),
+  "city" TEXT,
+  "state" TEXT,
+  "county" TEXT,
+  "pre_vol" REAL,
+  "pre_growth" REAL,
+  "real_chg_2022_23" REAL,
+  "max_drawdown" REAL,
+  "resilience" REAL,
+  "recovery_months" REAL,
+  "real_zhvi_latest" REAL,
+  "stale" INTEGER,
+  "n_interpolated" INTEGER,
+  "n_ffilled" INTEGER,
+  "n_trailing_unfilled" INTEGER,
+  "n_leading_missing" INTEGER,
+  PRIMARY KEY ("zip")
+);
+
 CREATE TABLE "zoning" (
   "zip" TEXT NOT NULL REFERENCES zip_dim(zip),
   "comm_res_ratio" REAL,
