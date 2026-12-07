@@ -51,3 +51,10 @@ CREATE TABLE "demographics" (
   "pop_density" REAL,
   PRIMARY KEY ("zip")
 );
+
+CREATE TABLE "zhvi_monthly" (
+  "zip" TEXT NOT NULL REFERENCES zip_dim(zip),
+  "month" TEXT,
+  "real_zhvi" REAL,
+  PRIMARY KEY ("zip", "month")
+);
