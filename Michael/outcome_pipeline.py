@@ -1,5 +1,30 @@
+#!/usr/bin/env python3
+"""Zillow ZIP-level ZHVI + FRED CPI -> outcome.csv (one row per ZIP).
+
+Usage:
+  python3 outcome_pipeline.py ZILLOW.csv CPIAUCSL.csv outcome.csv [ZIP ZIP ...] [--zips-file target_zips.txt]
+      [--shock-start 2022-03] [--shock-end 2023-12]
+No ZIPs given = keep every ZIP.
+
+Steps: melt -> regex-clean ZIPs/names -> filter -> fill gaps (interior gaps
+interpolated, trailing gaps forward-filled, counts reported) -> deflate by CPI
+-> pre-period (2017-19) volatility and growth -> resilience.
+
+Definitions (all on REAL ZHVI, in latest-month dollars):
+  pre_vol     std of monthly % change, 2017-01..2019-12 (36 changes)
+  pre_growth  real ZHVI 2019-12 / real ZHVI 2016-12 - 1
+  max_drawdown  worst peak-to-trough % decline inside the shock window
+                (peak taken from the start of the window onward)
+  resilience  1 + max_drawdown  (1.0 = no real loss; lower = less resilient)
+  stale      True if the ZIP's data ends before the latest month (> max-ffill)
+  real_chg_2022_23  real ZHVI 2023-06 / 2022-06 - 1 (the agreed rate-shock outcome)
+  recovery_months  months from the trough until real ZHVI regains the
+                pre-trough peak (NaN if not yet recovered)
+The shock window is an ASSUMPTION (default 2022-03..2023-12); change the flags.
+"""
 import argparse
 import re
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -94,12 +119,14 @@ def main():
     base = cpi.index.max()
 
     rows, tot_i, tot_f, tot_lead, tot_trail = [], 0, 0, 0, 0
+    long_rows = []
     for zp, g in long.groupby("zip"):
         s = g.set_index("month")["zhvi"].sort_index()
         n_lead = int(s.loc[:s.first_valid_index()].iloc[:-1].isna().sum()) if s.first_valid_index() is not None else len(s)
         s, ni, nf, nt = fill_series(s, a.max_ffill)
         tot_i += ni; tot_f += nf; tot_lead += n_lead; tot_trail += nt
         real = s * cpi.loc[base] / cpi.reindex(s.index)
+        long_rows.append(pd.DataFrame({"zip": zp, "month": real.index.astype(str), "real_zhvi": real.values}))
         pre = real.loc["2016-12":"2019-12"]
         chg = pre.pct_change().loc["2017-01":"2019-12"]
         pre_vol = chg.std() if chg.notna().sum() == 36 else np.nan
@@ -124,6 +151,7 @@ def main():
 
     out = pd.DataFrame(rows).sort_values("zip")
     out.to_csv(a.out, index=False)
+    pd.concat(long_rows).to_csv(Path(a.out).with_name("zhvi_long.csv"), index=False)
     print(f"CPI gaps interpolated: {cpi_gaps}")
     print(f"ZHVI gaps interpolated: {tot_i}; forward-filled (max {a.max_ffill}): {tot_f}; "
           f"trailing left unfilled: {tot_trail}; leading missing left unfilled: {tot_lead}")
