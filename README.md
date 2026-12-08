@@ -44,6 +44,3 @@ Run from the repo root unless noted. Requires Python 3 with pandas, numpy, sciki
 - Eight target ZIPs are not in the Zillow file; a few more lack 2017-19 prices or 2019 ACS data.
 - Results are associations, not causal effects. Zoning, density and rental share are strongly related.
 
-## Tools
-
-We used Claude (Anthropic) to help write and debug parts of the code and to help draft and edit reports. We reviewed everything and take responsibility for it.
