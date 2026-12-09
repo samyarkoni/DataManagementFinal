@@ -29,7 +29,7 @@ For NYC, PLUTO is keyed by the postal ZIP on each lot, while the area in the den
 
 | City | Source | Type of information | Vintage |
 |---|---|---|---|
-| NYC | NYC Dept of City Planning PLUTO (tax-lot CSV) | **Actual land use** per lot (codes 1-11) | PLUTO release in `data/raw/nyc` (write the release name here before submitting, for example 25v1) |
+| NYC | NYC Dept of City Planning PLUTO (tax-lot CSV) | **Actual land use** per lot (codes 1-11) | PLUTO release in `data/raw/nyc` |
 | Chicago | City of Chicago Data Portal, "Boundaries - Zoning Districts (current)" (`dj47-wfun`) | **Permitted use** (zoning districts) | Current as of Nov 2026 |
 | Philadelphia | OpenDataPhilly / City of Philadelphia, "Zoning Base Districts" | **Permitted use** (zoning districts) | Current version at download time (Dec 2026) |
 | ZIP polygons | Census 2020 ZCTA cartographic boundary file (1:500,000) | Geometry | 2020 |
