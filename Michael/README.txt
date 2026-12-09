@@ -41,4 +41,4 @@ Target ZIPs not in the Zillow file (8, so absent from outcome.csv)
   10474, 10475, 11359, 11371, 11430, 11697 (NYC)
   19108, 19112 (Philadelphia)
 
-, say the target ZIP list is at Data/target_zips.txt, and that it must be copied into Michael/ before running the two commands.
+Note: the target ZIP list lives at Data/target_zips.txt in the repo. Copy it into this folder before running the two commands above.
