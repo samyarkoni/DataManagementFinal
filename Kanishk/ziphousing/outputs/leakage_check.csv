@@ -1,0 +1,7 @@
+target,features,n,ridge_R2_metro_means_from_all_zips,ridge_R2_metro_means_from_training_fold,difference
+resilience,all,258,0.515,0.514,-0.001
+resilience,fundamentals,263,0.353,0.357,0.004
+resilience,zoning_jobs,264,0.26,0.268,0.008
+real_chg_2022_23,all,258,0.503,0.504,0.001
+real_chg_2022_23,fundamentals,259,0.196,0.2,0.004
+real_chg_2022_23,zoning_jobs,260,0.154,0.154,0.0

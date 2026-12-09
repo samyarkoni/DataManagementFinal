@@ -1,26 +1,21 @@
 #!/usr/bin/env python3
-"""Zillow ZIP-level ZHVI + FRED CPI -> outcome.csv (one row per ZIP).
+"""Builds the housing outcome table (outcome.csv) for each ZIP code.
 
-Usage:
-  python3 outcome_pipeline.py ZILLOW.csv CPIAUCSL.csv outcome.csv [ZIP ZIP ...] [--zips-file target_zips.txt]
-      [--shock-start 2022-03] [--shock-end 2023-12]
-No ZIPs given = keep every ZIP.
+What it does, in plain terms:
+1. Reads Zillow's monthly home values for each ZIP and the CPI (inflation) series.
+2. Cleans the ZIP codes and fills small gaps in the price history.
+3. Converts prices to today's dollars, so a ZIP only looks "resilient" if its
+   value held up after inflation, not just in dollars.
+4. For each ZIP, measures how its real value behaved from 2020-01 to 2026-10
+   (the window set by --shock-start and --shock-end):
+   - resilience: 1 minus its worst peak-to-trough drop. Closer to 1 means the ZIP
+     held its value better; lower means it fell harder.
+   - real_chg_2022_23: how much real value changed from June 2022 to June 2023.
+   - pre_vol and pre_growth: how bumpy and how fast-growing prices were in 2017-19,
+     before the shock.
+5. Also writes zhvi_long.csv, the monthly real price for every ZIP.
 
-Steps: melt -> regex-clean ZIPs/names -> filter -> fill gaps (interior gaps
-interpolated, trailing gaps forward-filled, counts reported) -> deflate by CPI
--> pre-period (2017-19) volatility and growth -> resilience.
-
-Definitions (all on REAL ZHVI, in latest-month dollars):
-  pre_vol     std of monthly % change, 2017-01..2019-12 (36 changes)
-  pre_growth  real ZHVI 2019-12 / real ZHVI 2016-12 - 1
-  max_drawdown  worst peak-to-trough % decline inside the shock window
-                (peak taken from the start of the window onward)
-  resilience  1 + max_drawdown  (1.0 = no real loss; lower = less resilient)
-  stale      True if the ZIP's data ends before the latest month (> max-ffill)
-  real_chg_2022_23  real ZHVI 2023-06 / 2022-06 - 1 (the agreed rate-shock outcome)
-  recovery_months  months from the trough until real ZHVI regains the
-                pre-trough peak (NaN if not yet recovered)
-The shock window is an ASSUMPTION (default 2022-03..2023-12); change the flags.
+Run it with the commands in Michael/README.txt.
 """
 import argparse
 import re

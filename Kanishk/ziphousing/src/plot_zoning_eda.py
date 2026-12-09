@@ -32,6 +32,8 @@ for ax, col in zip(axes, ZONING):
         s = d[d["metro"] == m]
         ax.scatter(s[col], s[TARGET], s=14, alpha=0.7, color=c, label=m)
     ax.set_xlabel(col)
+    if col == "comm_res_ratio":
+        ax.set_xscale("symlog", linthresh=0.1)      # a few ZIPs have ratios above 10
 axes[0].set_ylabel(TARGET); axes[-1].legend(frameon=False)
 fig.suptitle(f"Zoning features vs {TARGET}")
 fig.tight_layout(); fig.savefig(OUT / f"zoning_vs_{TARGET}.png", dpi=200); plt.close(fig)

@@ -8,7 +8,8 @@ Outputs in outputs/:
   ols_<target>_<set>.csv        coefficient per 1 SD of each predictor (robust HC3 errors, 95% CI)
   vif_<set>.csv                 multicollinearity check
   spearman_within_metro.csv     rank correlation of each feature with each outcome, metros pooled after demeaning
-  hhi_quartiles.csv             mean outcomes by job-concentration quartile within metro + Kruskal-Wallis test
+  hhi_quartiles.csv             mean outcomes by job-concentration quartile (quartiles formed within each metro)
+  hhi_kruskal.csv               Kruskal-Wallis test of each outcome across those quartiles
 """
 import numpy as np
 import pandas as pd
@@ -78,9 +79,12 @@ def hhi_quartiles(df):
     g.to_csv(OUT / "hhi_quartiles.csv")
     print("\nOutcomes by job-concentration quartile (quartiles formed within each metro; 1 = most diverse):")
     print(g.to_string())
+    kw = []
     for o in OUTCOMES:
         h, p = kruskal(*[x[o].values for _, x in d.groupby("hhi_quartile")])
+        kw.append({"outcome": o, "H": h, "p_value": p, "n": len(d)})
         print(f"  Kruskal-Wallis on {o}: H={h:.2f}, p={p:.3f}")
+    pd.DataFrame(kw).to_csv(OUT / "hhi_kruskal.csv", index=False)
 
 
 def main():
