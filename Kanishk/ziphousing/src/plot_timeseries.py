@@ -1,7 +1,8 @@
-"""Price paths of the most vs least resilient ZIPs (needs Michael's zhvi_long.csv).
+"""Price paths of the most vs least resilient ZIPs.
 
 Run:  python src/plot_timeseries.py
-Needs zhvi_long.csv with columns zip, month, real_zhvi (see Michael's step in the plan).
+Monthly real prices come from the zhvi_monthly table in Data/project.db
+(columns zip, month, real_zhvi); Michael/zhvi_long.csv is the fallback.
 Output: outputs/eda_timeseries.png  (median real ZHVI, rebased to 100 at 2022-06,
         least vs most resilient quartile within each metro)
 """
@@ -11,13 +12,12 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from paths import OUT, ROOT, REPO, first_existing, load_table
+from paths import OUT, REPO, DB_PATH, query_db, load_table
 
-path = first_existing([ROOT / "data/clean/zhvi_long.csv", REPO / "Data/clean/zhvi_long.csv",
-                       REPO / "Michael/zhvi_long.csv"])
-if path is None:
-    raise SystemExit("zhvi_long.csv not found. Michael needs to add it (see the plan), then rerun.")
-z = pd.read_csv(path, dtype={"zip": str})
+if DB_PATH.exists():
+    z = query_db("SELECT zip, month, real_zhvi FROM zhvi_monthly WHERE month >= '2017-01'")
+else:
+    z = pd.read_csv(REPO / "Michael/zhvi_long.csv", dtype={"zip": str})
 z["month"] = pd.PeriodIndex(z["month"], freq="M").to_timestamp()
 z = z[z["month"] >= "2017-01-01"]
 

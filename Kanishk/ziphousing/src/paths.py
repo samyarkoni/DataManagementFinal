@@ -1,9 +1,12 @@
 """Shared helpers for the analysis scripts in Kanishk/ziphousing/src.
 
-Finds the merged table wherever it lives (Kanishk/ziphousing/data/clean or the
-team's Data/clean), adds Michael's outcome columns if Samuel's table does not
-have them yet, and defines the feature sets used by every script.
+The modeling table is read from the team's SQLite database (Data/project.db,
+view `modeling_table`), so every model and plot is driven by the database.
+If the database file is missing, it falls back to the CSV export of the same
+view (Data/clean/modeling_table_all.csv). It also defines the feature sets used
+by every script.
 """
+import sqlite3
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -12,6 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]      # .../Kanishk/ziphousing
 REPO = ROOT.parent.parent                       # team repo root (has Data/, Michael/, Sam/)
 OUT = ROOT / "outputs"
 OUT.mkdir(exist_ok=True)
+
+DB_PATH = REPO / "Data/project.db"
 
 TABLE_CANDIDATES = [
     ROOT / "data/clean/modeling_table_all.csv",
@@ -45,8 +50,29 @@ def first_existing(paths):
     return None
 
 
+def query_db(sql, params=()):
+    """Run a SQL query against Data/project.db and return a DataFrame."""
+    if not DB_PATH.exists():
+        raise FileNotFoundError(f"{DB_PATH} not found. Build it with: python Sam/Database/build_db.py")
+    con = sqlite3.connect(DB_PATH)
+    try:
+        return pd.read_sql(sql, con, params=params)
+    finally:
+        con.close()
+
+
 def load_table():
-    """Merged ZIP table with outcomes; ZIP kept as zero-padded text."""
+    """Merged ZIP table with outcomes; ZIP kept as zero-padded text.
+
+    Primary source: the `modeling_table` view in Data/project.db (one row per
+    target ZIP, joined across zip_dim, outcomes, zoning, labor, demographics).
+    """
+    if DB_PATH.exists():
+        df = query_db("SELECT * FROM modeling_table")
+        df["zip"] = df["zip"].astype(str).str.zfill(5)
+        print(f"[paths] table: SQLite view modeling_table in {DB_PATH} ({len(df)} ZIPs)")
+        return df
+    print("[paths] Data/project.db not found, falling back to the CSV export")
     tpath = first_existing(TABLE_CANDIDATES)
     if tpath is None:
         raise SystemExit("Could not find modeling_table(_all).csv. Looked in:\n  "

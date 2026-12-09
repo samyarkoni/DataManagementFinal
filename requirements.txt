@@ -1,0 +1,16 @@
+# Tested with Python 3.13. Install with:  python -m pip install -r requirements.txt
+pandas>=2.0
+numpy>=1.26
+scikit-learn>=1.4
+scipy>=1.11
+statsmodels>=0.14
+matplotlib>=3.8
+
+# Only needed to rebuild the zoning features from raw city files (Kanishk/ziphousing/src/zoning_overlay.py)
+geopandas>=0.14
+shapely>=2.0
+pyogrio>=0.7
+pyarrow>=14
+
+# Only needed for the download helper
+requests>=2.31

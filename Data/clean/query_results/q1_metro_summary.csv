@@ -1,0 +1,4 @@
+metro,n_zips,avg_resilience,avg_real_chg_2022_23,avg_hhi,avg_median_income,avg_mixed_use_share
+Chicago,55,0.8128,-0.0797,0.1721,70131.0,0.0818
+NYC,170,0.7837,-0.0964,0.1845,74493.0,0.085
+Philadelphia,45,0.82,-0.0867,0.2114,51654.0,0.0124
