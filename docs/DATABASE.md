@@ -63,7 +63,7 @@ All queries are in `sql/analysis_queries.sql` and `sql/summary_queries.sql`. `Sa
 | q5 resilience recomputed | Recomputes each ZIP's worst real drawdown from `zhvi_monthly` with a running-maximum window and compares it to the pipeline's value | `MAX() OVER (... ROWS UNBOUNDED PRECEDING)`, named parameters |
 | q6 completeness | How many ZIPs are in each table and in the final sample, by metro | Multiple LEFT JOINs, conditional aggregation |
 
-Query 5 acts as a cross-check between the database and Michael's Python pipeline. Across all 271 ZIPs, the SQL result and the pipeline's `resilience` agree to six decimal places (largest difference 0.000000).
+Query 5 acts as a cross-check between the database and Michael's Python pipeline. Across all 270 ZIPs with a resilience value (10038 has only one month of Zillow data), the SQL result and the pipeline's `resilience` agree to six decimal places (largest difference 0.000000).
 
 ## Python integration
 

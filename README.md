@@ -1,6 +1,6 @@
 # Predicting Housing Price Resilience During Inflation
 
-CS 210 (Data Management for Data Science) final project. Michael Su, Samuel Yarkoni, Kanishk.
+CS 210 (Data Management for Data Science) final project. Michael Su, Samuel Yarkoni, Kanishk Sharma.
 
 **Question.** Which ZIP codes held their inflation-adjusted home values best, and do pre-2020 zoning mix, job concentration and neighborhood demographics help explain it? The unit is the ZIP/ZCTA in three metros (NYC, Chicago, Philadelphia): 279 target ZIPs, 258 with complete data.
 

@@ -5,7 +5,7 @@ Files
   outcome_pipeline.py   builds outcome.csv (one row per ZIP) and zhvi_long.csv
                         (monthly real ZHVI per ZIP) from the Zillow and CPI files
   filter_zillow.py      shrinks the huge Zillow ZIP file to the target ZIPs
-  target_zips.txt       the 279 target ZIPs (NYC, Chicago, Philadelphia)
+  target_zips.txt       not in this folder; copy ../Data/target_zips.txt here (279 target ZIPs)
   outcome.csv           271 ZIPs; zip is a zero-padded string (read with dtype={'zip': str})
   zhvi_long.csv         zip, month (YYYY-MM), real_zhvi (2026-10 dollars); 86,720 rows
 
