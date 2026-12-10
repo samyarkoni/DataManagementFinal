@@ -108,3 +108,5 @@ The target ZIP list is `Data/target_zips.txt`.
 - ACS 2019 uses the older (2010) ZCTA definitions, while the LODES crosswalk and zoning polygons use 2020 ZCTAs, so a few ZIPs (for example 11249) are missing from the ACS table.
 - Within-metro validation subtracts each metro's mean before cross-validation. `src/check_leakage.py` repeats it with means from the training folds only; R-squared changes by 0.008 at most (`outputs/leakage_check.csv`).
 - Results are associations, not causal effects. Zoning, density and rental share are strongly related.
+
+YOUTUBE VIDEO: https://www.youtube.com/watch?v=mr1nYy1-sMY
